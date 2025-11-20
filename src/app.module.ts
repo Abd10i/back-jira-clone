@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { SpaceModule } from './space/space.module';
 import { IssuesModule } from './issues/issues.module';   // <-- ADD THIS
 import { UsersModule } from './users/users.module';       // <-- ADD THIS TOO
+import { EmployeesModule } from './employee/employees.module';
 
 @Module({
   imports: [
@@ -17,6 +18,8 @@ import { UsersModule } from './users/users.module';       // <-- ADD THIS TOO
     UsersModule,
     SpaceModule,
     IssuesModule,
+    EmployeesModule,
   ],
+  
 })
 export class AppModule {}

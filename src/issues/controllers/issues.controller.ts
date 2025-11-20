@@ -32,11 +32,12 @@ export class IssuesController {
   }
 
   // 🟡 Managers & Admins can view all issues
-  @Roles(Role.Manager, Role.Admin)
-  @Get()
-  findAll() {
-    return this.issuesService.findAll();
-  }
+ @Roles(Role.Employee, Role.Manager, Role.Admin)
+@Get()
+findAll(@Request() req) {
+  return this.issuesService.findAllForUser(req.user);
+}
+
 
   // 🟢 All logged users can view individual issue (self or assigned)
   @Roles(Role.Employee, Role.Manager, Role.Admin)

@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document, Types } from 'mongoose';
+import { Document } from 'mongoose';
 
 @Schema({ timestamps: true })
 export class Space extends Document {
@@ -8,13 +8,6 @@ export class Space extends Document {
 
   @Prop()
   description?: string;
-
-  @Prop({ type: Types.ObjectId, ref: 'User' })
-  manager?: string;
-
-  // Who created this space (admin or manager)
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
-  createdBy: string;
 }
 
 export const SpaceSchema = SchemaFactory.createForClass(Space);

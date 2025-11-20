@@ -1,7 +1,23 @@
+import { IsEnum, IsOptional, IsString } from "class-validator";
+
 export class UpdateIssueDto {
-  readonly title?: string;
-  readonly description?: string;
-  readonly status?: string;
-  readonly priority?: string;
-  readonly assignee?: string;
+  @IsOptional()
+  @IsString()
+  title?: string;
+
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  assignee?: string;
+
+  @IsOptional()
+  @IsEnum(['todo', 'in_progress', 'in_review', 'done'])
+  status?: string;
+
+  @IsOptional()
+  @IsEnum(['low', 'medium', 'high'])
+  priority?: string;
 }

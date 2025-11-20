@@ -1,7 +1,24 @@
+import { IsEnum, IsOptional, IsString } from 'class-validator';
+
 export class CreateIssueDto {
-  readonly title: string;
-  readonly description?: string;
-  readonly project: string;
-  readonly assignee?: string;
-  readonly priority?: string;
+  @IsString()
+  title: string;
+
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @IsOptional()
+  @IsEnum(['todo', 'in_progress', 'in_review', 'done'])
+  status?: string;
+
+  @IsOptional()
+  @IsEnum(['low', 'medium', 'high'])
+  priority?: string;
+
+  @IsOptional()
+  @IsString()
+  assignee?: string;
+
+  // ❌ No project field – backend auto-assigns it
 }
